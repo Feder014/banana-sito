@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Come Diventare una Banana 🍌</title>
+    <style>
+        :root {
+            --yellow-main: #FFE135;
+            --yellow-light: #FFF59D;
+            --brown-accent: #5D4037;
+            --green-leaf: #81C784;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--yellow-light);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: var(--yellow-main);
+            width: 100%;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-bottom: 5px solid var(--brown-accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--brown-accent);
+        }
+
+        p.subtitle {
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+            width: 90%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: var(--brown-accent);
+            margin-top: 0;
+        }
+
+        ol {
+            padding-left: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .banana-meter {
+            background-color: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .banana-fill {
+            height: 25px;
+            width: 10%;
+            background-color: var(--yellow-main);
+            text-align: center;
+            line-height: 25px;
+            color: var(--brown-accent);
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+
+        button {
+            background-color: var(--yellow-main);
+            border: 2px solid var(--brown-accent);
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--brown-accent);
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--brown-accent);
+            transition: all 0.1s ease;
+        }
+
+        button:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--brown-accent);
+        }
+
+        footer {
+            margin-top: 2rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍌 Guida Ufficiale: Diventare una Banana 🍌</h1>
+        <p class="subtitle">Dalla buccia al potassio, tutto ciò che devi sapere.</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="card">
+            <h2>I 4 Passaggi Fondamentali</h2>
+            <ol>
+                <li><strong>Abbraccia la Curvatura:</strong> Smetti di stare dritto. La postura ideale prevede una leggera ed elegante pendenza verso destra o sinistra.</li>
+                <li><strong>Accumula Potassio:</strong> Mangia sano, mantieni i muscoli attivi e pensa giallo.</li>
+                <li><strong>Vestiti Stratificato:</strong> Una giacca gialla (la tua buccia) è fondamentale. Ricorda: va tolta solo nelle occasioni speciali!</li>
+                <li><strong>Stai in Gruppo:</strong> Le banane raramente viaggiano da sole. Trova il tuo "casco" di amici fidati.</li>
+            </ol>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h2>Banana-metro 📊</h2>
+            <p>Quanto sei vicino a diventare una banana oggi?</p>
+            <div class="banana-meter">
+                <div class="banana-fill" id="meter">10%</div>
+            </div>
+            <br>
+            <button onclick="aumentaBanana()">Aumenta la tua Bananosità!</button>
+        </div>
+
+        <div class="card">
+            <h2>Regole d'Oro 💛</h2>
+            <ul>
+                <li>Se ti senti verde, non preoccuparti: stai solo maturando.</li>
+                <li>Le macchioline marroni non sono difetti, sono saggezza.</li>
+                <li>Evita i frullatori a tutti i costi.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        Realizzato con 💛 per aspiranti banane di tutto il mondo.
+    </footer>
+
+    <script>
+        let percentuale = 10;
+        function aumentaBanana() {
+            if (percentuale < 100) {
+                percentuale += 15;
+                if (percentuale > 100) percentuale = 100;
+                const meter = document.getElementById('meter');
+                meter.style.width = percentuale + '%';
+                meter.textContent = percentuale + '%';
+                
+                if (percentuale === 100) {
+                    alert("Complimenti! Sei ufficialmente una Banana! 🍌✨");
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
